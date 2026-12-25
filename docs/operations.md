@@ -105,6 +105,12 @@ bootstrap 명령을 다시 실행하세요. 로그와 백업, 복원 표시는 �
 
 ## Local checks / 로컬 검사
 
+On push, CI runs portable checks on Ubuntu, and you can start the macOS build
+manually (Actions → macOS build → Run workflow) because hosted macOS runners may stay queued.
+
+푸시하면 CI가 Ubuntu에서 이식 가능한 검사를 실행하고, GitHub 호스팅 macOS 러너는
+대기가 길어질 수 있어 macOS 빌드는 수동으로 실행하세요 (Actions → macOS build → Run workflow).
+
 Run from the repository root. Set TMPDIR to a writable directory outside it.
 The last two builds and callback mock require macOS. The mock intercepts
 approval and forces AC. It never dispatches a radio action.

@@ -1,0 +1,19 @@
+name: macOS build
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          for file in */*.sh; do /bin/bash -n "$file"; done
+          /bin/bash tests/power.sh
+          cc -std=c11 -Wall -Wextra -Werror sleep-bt/core.c tests/test_guard_core.c -o "$RUNNER_TEMP/core"
+          "$RUNNER_TEMP/core"
+          flags=(-std=c11 -Wall -Wextra -Werror -framework IOKit -framework CoreFoundation)
+          clang "${flags[@]}" sleep-bt/core.c sleep-bt/agent.c -o "$RUNNER_TEMP/guard"
+          clang "${flags[@]}" sleep-bt/core.c tests/mac.c -o "$RUNNER_TEMP/mock"
+          "$RUNNER_TEMP/mock"
+          python3 tests/publication.py
